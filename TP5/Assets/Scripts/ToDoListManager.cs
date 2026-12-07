@@ -22,7 +22,6 @@ public class ToDoListManager : MonoBehaviour
         food2GO.transform.localPosition += getLocalPositionOffset(food2, food2GO);
         food2GO.transform.localScale *= 5f / 3f;
 
-        print("hi im here");
         return new GameObject[2] {food1GO, food2GO};
 
     }

@@ -54,7 +54,6 @@ public class ReticleManager : MonoBehaviour
             // poner el objeto donde se podria posar
             objectSelected.transform.position = new Vector3(hit.point.x, hit.point.y + setDiffY, hit.point.z);
             // endereso el objeto para que quede parado sobre la superficie
-            Vector3 eulerRotation = objectSelected.transform.rotation.eulerAngles;
             objectSelected.transform.rotation = initialRotation;
 
             markCenter.SetActive(false);
@@ -93,9 +92,7 @@ public class ReticleManager : MonoBehaviour
 
             if (clicked)
             {
-                print("hit" + hit.collider.gameObject.name);
                 // obtengo el objeto al cual estoy mirando
-                print(hit.collider.gameObject.name);
                 if(hit.collider.gameObject.tag == "onTray")
                 {
                     objectSelected = GameObject.Instantiate(hit.collider.gameObject);
@@ -107,8 +104,6 @@ public class ReticleManager : MonoBehaviour
                 {
                     objectSelected = hit.collider.gameObject;
                 }
-
-                print("object selectes" + objectSelected.name);
 
                 initialRotation = objectSelected.transform.rotation;
 
@@ -127,7 +122,6 @@ public class ReticleManager : MonoBehaviour
                     objectSelected.GetComponent<RadioController>().switchOnOff();
                     return;
                 }
-                Transform cameratransform = camera.transform;
                 // agarro el objeto
                 objectSelected.transform.position = new Vector3(hand.transform.position.x, hand.transform.position.y, hand.transform.position.z);
                 isHolding = true;
@@ -200,8 +194,6 @@ public class ReticleManager : MonoBehaviour
     {
         if (obj.name.Contains("cupcake"))
             objectSelected.transform.localScale = new Vector3(1.3f, 1.3f, 1.3f);
-        else if (obj.name.Contains("cupcake"))
-            objectSelected.transform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
         else if(obj.name.Contains("chocolateCake"))
             objectSelected.transform.localScale = new Vector3(0.05f, 0.05f, 0.05f);
         else if(obj.name.Contains("donut"))

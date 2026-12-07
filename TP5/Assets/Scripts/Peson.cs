@@ -45,17 +45,6 @@ public class Peson : MonoBehaviour
         sitting6,
         sitting7,
     };
-    public enum afterOrderType
-    {
-        leaveShop, 
-        sit1,
-        sit2,
-        sit3,
-       // sit4,
-        //sit5,
-        //sit6,
-        //sit7
-    }
 
 
     // Adjust the speed for the application.
@@ -147,18 +136,18 @@ public class Peson : MonoBehaviour
     public void nextAction(int randomAfterOrder)
     {
 
-        switch ((afterOrderType)randomAfterOrder)
+        switch ((CustomerManager.afterOrderType)randomAfterOrder)
         {
-            case afterOrderType.leaveShop:
+            case CustomerManager.afterOrderType.leaveShop:
                 action = actionType.leavingShop1;
                 break;
-            case afterOrderType.sit1:
+            case CustomerManager.afterOrderType.sit1:
                 action = actionType.sitting1;
                 break;
-            case afterOrderType.sit2:
+            case CustomerManager.afterOrderType.sit2:
                 action = actionType.sitting2;
                 break;
-            case afterOrderType.sit3:
+            case CustomerManager.afterOrderType.sit3:
                 action = actionType.sitting3;
                 break;
             //case afterOrderType.sit4:
@@ -262,12 +251,12 @@ public class Peson : MonoBehaviour
                 target = new Vector3(3.9f, -1.33f, 0f);
                 rotateTarget = Quaternion.Euler(0, 180, 0);
                 gameObject.GetComponent<Animator>().SetInteger("state", 0); //standup and walk? quizas?
+                GameObject.Find("people").GetComponent<CustomerManager>().addAfterOrderTypes((int)CustomerManager.afterOrderType.sit1); // libera el asiento 1
                 this.action = actionType.leavingShop2; // hace que haga el mismo recorrido para destruirme
                 break;
             case (actionType.sitting2):
 
                 gameObject.GetComponent<Animator>().SetInteger("state", 0); //camina
-                GameObject.Find("people").GetComponent<CustomerManager>().addAfterOrderTypes((int)afterOrderType.sit1);
                 target = new Vector3(3.8f, -1.33f, 7.76f);
                 rotateTarget = Quaternion.Euler(0, 90, 0);// se pone al lado de la silla
                 break;
@@ -296,7 +285,7 @@ public class Peson : MonoBehaviour
                 gameObject.GetComponent<Animator>().SetInteger("state", 0); //camina
                 break;
             case (actionType.sitting26)://sale as afuera
-                GameObject.Find("people").GetComponent<CustomerManager>().addAfterOrderTypes((int)afterOrderType.sit2);
+                GameObject.Find("people").GetComponent<CustomerManager>().addAfterOrderTypes((int)CustomerManager.afterOrderType.sit2);
                 target = new Vector3(4.15f, -1.33f, 0.11f);
                 rotateTarget = Quaternion.Euler(0, 180, 0);
                 this.action = actionType.leavingShop2; // hace que haga el mismo recorrido para destruirme
@@ -339,7 +328,7 @@ public class Peson : MonoBehaviour
                 gameObject.GetComponent<Animator>().SetInteger("state", 0); //camina
                 break;
             case (actionType.sitting38)://sale as afuera
-                GameObject.Find("people").GetComponent<CustomerManager>().addAfterOrderTypes((int) afterOrderType.sit3);
+                GameObject.Find("people").GetComponent<CustomerManager>().addAfterOrderTypes((int)CustomerManager.afterOrderType.sit3);
                 target = new Vector3(4.15f, -1.33f, 0.11f);
                 rotateTarget = Quaternion.Euler(0, 180, 0);
                 this.action = actionType.leavingShop2; // hace que haga el mismo recorrido para destruirme

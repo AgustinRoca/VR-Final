@@ -55,7 +55,8 @@ public class TrayManager : MonoBehaviour
                     if (gObject.name.Contains(objectsOutOfPlateName[i]))
                     {
                         //print("yes");
-                        if (objectsOnPlateName[i].Contains("mug"))
+                        // La taza cuenta sólo si está llena
+                        if (objectsOutOfPlateName[i].Contains("mug"))
                         {
                             GameObject coffeeGO = gObject.transform.GetChild(1).gameObject;
                             if (coffeeGO.GetComponent<fillThisMug>().isFilled())
@@ -87,7 +88,8 @@ public class TrayManager : MonoBehaviour
                         for (int i = 0; i < objectsOnPlateName.Count; i++)
                         {
                             //print("is " + objectsOnPlateName[i] +" " +objOnPlate+ " on plate?");
-                            if (objOnPlate.name.Contains(objectsOnPlateName[i]))
+                            // Nombre entero: "light pink donut" contiene "pink donut"
+                            if (FoodName.Of(objOnPlate.name) == objectsOnPlateName[i])
                             {
                                 objectsOnPlate.Add(objOnPlate);
                                 objectsOnPlatebool[i] = true;

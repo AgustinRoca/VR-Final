@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # Compila los scripts propios contra las DLL de UnityEngine 2020.3.16f1 de la imagen del editor de GameCI, sin abrir
+  # Unity, y corre las pruebas de FoodName con el Mono del editor
+  compile:
+    runs-on: ubuntu-latest
+    container: unityci/editor:ubuntu-2020.3.16f1-base-3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /TP5/Assets/Scripts/
+            /TP5/Assets/Audio/PlayRandomAudio.cs
+            /TP5/Tests/
+      - run: bash .github/compile.sh /tmp/Scripts.dll TP5/Assets/Scripts TP5/Assets/Audio/PlayRandomAudio.cs
+      - run: bash .github/compile.sh /tmp/FoodNameTests.exe TP5/Assets/Scripts/FoodName.cs TP5/Tests
+      - run: /opt/unity/Editor/Data/MonoBleedingEdge/bin/mono /tmp/FoodNameTests.exe
