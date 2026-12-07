@@ -18,19 +18,15 @@ public class PlayRandomAudio : MonoBehaviour
 
     IEnumerator play()
     {
+        // Las voces originales eran audio de YouTube y se sacaron del repositorio, así que las listas de los
+        // prefabs están vacías: sin clips no suena nada
+        AudioClip[] clips = is_m ? clips_m : clips_h;
+        if (clips.Length == 0)
+        {
+            yield break;
+        }
         float randomTime = Random.Range(0.5f, max_time);
-        int randomClip;
-        if (is_m)
-        {
-
-            randomClip = Random.Range(0, clips_m.Length);
-            audioSource.PlayOneShot(clips_m[randomClip]);
-        }
-        else
-        {
-            randomClip = Random.Range(0, clips_h.Length);
-            audioSource.PlayOneShot(clips_h[randomClip]);
-        }
+        audioSource.PlayOneShot(clips[Random.Range(0, clips.Length)]);
         yield return new WaitWhile(() => audioSource.isPlaying);
         yield return new WaitForSeconds(randomTime);
         StartCoroutine(play());

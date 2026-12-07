@@ -12,8 +12,10 @@ puede usar una radio y palancas del local. Se interactúa con la mirada, mediant
   de la vitrina, que se reponen al minuto) y al lado una taza llena: se llena dejándola bajo la cafetera y apretando su
   botón, que baja la palanca durante 5 segundos.
 - Con el pedido completo, el cliente se va o se sienta a comer dos minutos en una de las tres sillas libres.
-- La radio se prende y se apaga mirándola y haciendo clic. De fondo pasan autos y sirenas, y se oyen un perro y otras
-  personas.
+- La radio se prende y se apaga mirándola y haciendo clic, pero no suena: su música y las voces de los clientes eran
+  audio de YouTube y se sacaron del repositorio. Para devolvérselas hay que asignar clips propios al `AudioSource` de
+  `Assets/Objects/radio/radio.prefab` y a las listas de `PlayRandomAudio` de los prefabs de los clientes. De fondo
+  pasan autos y sirenas y ladra un perro.
 
 ## Requisitos
 

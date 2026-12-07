@@ -78,14 +78,8 @@ propia del SDK de Steam Audio; desde la 4.5.2 (2024), todo Steam Audio está baj
 - `Objects/mashine/515685__acekat13__adriana-lopez-coffee-machine.mp3` y su copia `Audio/people/coffe_machine.mp3`:
   [Adriana Lopez - Coffee Machine](https://freesound.org/people/Acekat13X31/sounds/515685/), de Acekat13X31 (antes
   acekat13), en Freesound, CC BY 4.0.
-- Audios de videos de YouTube, con los derechos de sus autores:
-  - `Objects/radio/Happy JAZZ - Positive Weekend Jazz For Wake Up  Start The Day.mp3`: "Positive Weekend Jazz For Wake
-    Up & Start The Day", del canal Happy JAZZ (la música de la radio);
-  - `Audio/people/man5.mp3`: "How I Feel About Indiana", de Boycott Everything!;
-  - `Audio/people/pinguinz0_h.mp3`: "Activision Blizzard is the Most Evil Gaming Company", de penguinz0.
-
-  `Audio/people/man1.mp3` a `man4.mp3` y `woman1.mp3` a `woman5.mp3` no tienen datos de origen, pero por el formato
-  también parecen sacados de YouTube.
+- La música de la radio y las voces de los clientes eran audio de videos de YouTube, sin licencia para publicarlos, y se
+  sacaron del repositorio en diciembre de 2026.
 
 ## Sin origen identificado
 

@@ -2789,19 +2789,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioSource: {fileID: 5553089190455569667}
-  clips_m:
-  - {fileID: 8300000, guid: 5eba730dd4c2e1a478b09b4d5d780286, type: 3}
-  - {fileID: 8300000, guid: 7f333ac5fd926f249af0d25d3d83a451, type: 3}
-  - {fileID: 8300000, guid: 8a3274f218e08a049918d6f1eafbc36e, type: 3}
-  - {fileID: 8300000, guid: aa990944ff7e3ae42bb2b78540f03937, type: 3}
-  - {fileID: 8300000, guid: 0a8a5cdba6660f748a725e2826ea1c5f, type: 3}
-  clips_h:
-  - {fileID: 8300000, guid: de46678e7c7ce44439bc50d6354941a9, type: 3}
-  - {fileID: 8300000, guid: d3d88f917fbf4bb4484e13637db42965, type: 3}
-  - {fileID: 8300000, guid: 71d751fab7083e44eba3a91bc960d1a8, type: 3}
-  - {fileID: 8300000, guid: 6a8e992af6b43324694e9939d10225ab, type: 3}
-  - {fileID: 8300000, guid: c030662ebe7a3ec49b2ba8082aba6fdc, type: 3}
-  - {fileID: 8300000, guid: 2d5a79565df8f0749ad4835a90d72860, type: 3}
+  clips_m: []
+  clips_h: []
   max_time: 10
   is_m: 1
 --- !u!114 &5553089190455569669
