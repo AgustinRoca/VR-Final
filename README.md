@@ -55,4 +55,4 @@ Trabajo práctico terminado; no se mantiene.
 ## Licencia
 
 El código está bajo la [licencia MIT](LICENSE). Los modelos 3D, sonidos y texturas de terceros en `TP5/Assets` mantienen
-sus propias licencias.
+sus propias licencias; [CREDITS.md](CREDITS.md) dice de dónde salió cada uno y con qué licencia.
